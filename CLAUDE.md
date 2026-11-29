@@ -17,6 +17,7 @@ modifiche piccole che l'utente possa seguire.
 - `tools/` — script interattivi (webcam, finestre, slider). Usano il pacchetto, non contengono logica.
 - `tests/` — pytest, con immagini sintetiche: nessun test deve richiedere webcam o hardware.
 - `firmware/` — codice ESP32 (Arduino framework), fuori dal pacchetto Python.
+- `cad/fusion/` — script per l'API di Fusion 360: girano dentro Fusion, non nella `.venv`.
 - `docs/` — immagini e GIF per il README.
 
 ## Ambiente

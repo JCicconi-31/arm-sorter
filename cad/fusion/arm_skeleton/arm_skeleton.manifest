@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Parametri utente e scheletro cinematico del braccio arm-sorter"
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
