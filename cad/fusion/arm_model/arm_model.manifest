@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Modello 3D di massima del braccio arm-sorter, costruito sullo scheletro"
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
