@@ -50,7 +50,7 @@ class HSVRange:
                     f"{name}_min e {name}_max devono essere in [0, {limit}], ricevuto ({lo}, {hi})"
                 )
             if name != "h" and lo > hi:
-                    raise ValueError(f"{name}_min ({lo}) maggiore di {name}_max ({hi})")
+                raise ValueError(f"{name}_min ({lo}) maggiore di {name}_max ({hi})")
 
 def to_hsv(frame_bgr: np.ndarray) -> np.ndarray:
     """Ammorbidisce con GaussianBlur (sennò i bordi tremano) e converte in HSV.
@@ -62,7 +62,7 @@ def to_hsv(frame_bgr: np.ndarray) -> np.ndarray:
 
 
 def color_mask(hsv: np.ndarray, r: HSVRange) -> np.ndarray:
-    """ Crezione della maschera in base al colore che rileva"""
+    """ Creazione della maschera in base al colore che rileva"""
     if r.h_min <= r.h_max:
         lo_1 = np.array((r.h_min, r.s_min, r.v_min))
         hi_1 = np.array((r.h_max, r.s_max, r.v_max))
