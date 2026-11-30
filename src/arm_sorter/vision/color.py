@@ -101,3 +101,17 @@ def find_object(frame_bgr: np.ndarray, r: HSVRange, min_area: float = MIN_AREA):
     hsv = to_hsv(frame_bgr)
     mask = color_mask(hsv, r)
     return largest_blob(mask, min_area), mask, hsv
+
+@dataclass(frozen=True)
+class ColorDetector:
+    hsv_range: HSVRange
+    min_area : float = MIN_AREA
+
+    def mask(self, frame_bgr: np.ndarray) -> np.ndarray:
+        hsv = to_hsv(frame_bgr)
+        return color_mask(hsv, self.hsv_range)
+
+
+    def detect(self, frame_bgr) -> Blob | None:
+        mask = self.mask(frame_bgr)
+        return largest_blob(mask, self.min_area)

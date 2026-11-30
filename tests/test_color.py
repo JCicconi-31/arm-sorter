@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 import pytest
 
-from arm_sorter.vision import find_object, largest_blob, HSVRange
+from arm_sorter.vision import find_object, largest_blob, HSVRange, ColorDetector
 
 YELLOW_BGR = (0, 255, 255) 
 YELLOW = HSVRange(20, 35, 100, 255, 100, 255)
@@ -89,3 +89,11 @@ def test_interval_not_valid_hue():
     with pytest.raises(ValueError):
         WRONGHUE = HSVRange(200, 214, 100, 255, 100, 255)
     
+
+def test_color_detector():  
+    color_detector = ColorDetector(YELLOW)
+    img = blank()
+    cv2.rectangle(img, (100, 50), (160, 110), YELLOW_BGR, -1)  # centro (130, 80)
+    blob = color_detector.detect(img)
+    assert blob is not None
+    assert abs(blob.cx - 130) <= 1 and abs(blob.cy - 80) <= 1
