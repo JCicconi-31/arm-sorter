@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from arm_sorter.vision import apply_channel_gains
+from arm_sorter.vision import apply_channel_gains, compute_channel_gains
 
 
 def test_apply_channel_gains_balances_dull_yellow():
@@ -35,3 +35,46 @@ def test_apply_channel_gains_rejects_wrong_shape():
     img = np.zeros((4, 4, 3), dtype=np.uint8)
     with pytest.raises(ValueError):
         apply_channel_gains(img, (1.0, 1.0))
+
+
+def test_compute_channel_gains_returns_ones_for_gray_image():
+    img = np.full((10, 10, 3), 128, dtype=np.uint8)
+    gains = compute_channel_gains(img)
+    assert np.allclose(gains, 1.0)
+
+
+def test_compute_channel_gains_values_for_tinted_image():
+    img = np.full((10, 10, 3), (100, 120, 130), dtype=np.uint8)
+    gains = compute_channel_gains(img)
+    assert np.allclose(gains, [1.1667, 0.9722, 0.8974], atol=1e-3)
+
+
+def test_compute_then_apply_gains_equalizes_channels():
+    img = np.full((10, 10, 3), (100, 120, 130), dtype=np.uint8)
+
+    gains = compute_channel_gains(img)
+    balanced = apply_channel_gains(img, gains)
+
+    # tolleranza di 1: apply_channel_gains tronca invece di arrotondare
+    b, g, r = (int(c) for c in balanced[0, 0])
+    assert max(b, g, r) - min(b, g, r) <= 1
+
+
+def test_compute_channel_gains_rejects_black_image():
+    img = np.zeros((10, 10, 3), dtype=np.uint8)
+    with pytest.raises(ValueError):
+        compute_channel_gains(img)
+
+
+def test_compute_channel_gains_rejects_wrong_shape():
+    with pytest.raises(ValueError):
+        compute_channel_gains(np.full((10, 10), 128, dtype=np.uint8))  # grigio, 2 assi
+    with pytest.raises(ValueError):
+        compute_channel_gains(np.full((10, 10, 4), 128, dtype=np.uint8))  # 4 canali
+
+
+def test_compute_channel_gains_rejects_single_dark_channel():
+    # un solo canale a zero: il vecchio epsilon 1e-6 l'avrebbe nascosto con un guadagno enorme
+    img = np.full((10, 10, 3), (100, 100, 0), dtype=np.uint8)
+    with pytest.raises(ValueError):
+        compute_channel_gains(img)

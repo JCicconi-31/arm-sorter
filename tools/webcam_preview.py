@@ -30,6 +30,7 @@ cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 # degli oggetti cambia e le soglie smettono di funzionare. Non tutte le webcam
 # obbediscono, per questo rileggo il valore invece di darlo per scontato.
 cap.set(cv2.CAP_PROP_AUTO_WB, 0)
+cap.set(cv2.CAP_PROP_SETTINGS, 1)
 cap.set(cv2.CAP_PROP_WB_TEMPERATURE, WB_TEMPERATURE)
 
 w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
