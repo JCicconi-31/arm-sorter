@@ -2,6 +2,7 @@
 /ROADMAP.md
 /Simulazioni3D/
 /demo.mp4
+/captures/
 
 # === Operating System (Windows) ===
 Thumbs.db
@@ -76,3 +77,6 @@ MUJOCO_LOG.TXT
 *.bin
 *.hex
 *.map
+
+# Workspace didattico privato (/teach)
+/teach/

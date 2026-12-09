@@ -11,7 +11,10 @@ import numpy as np
 from arm_sorter.vision import find_object, HSVRange
 
 cam_index = int(sys.argv[1]) if len(sys.argv) > 1 else 0  # 0 = webcam portatile
-cap = cv2.VideoCapture(cam_index)
+# DSHOW + 640x480: stessi parametri di webcam_preview.py (a 720p questa cam fa ~7 fps)
+cap = cv2.VideoCapture(cam_index, cv2.CAP_DSHOW)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 # controllo disponibilità cam, meglio fermarsi subito che fallire dopo senza errore
 if not cap.isOpened():
     raise SystemExit("Webcam non trovata: prova a cambiare l'indice (1, 2...)")
